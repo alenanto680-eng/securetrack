@@ -1,4 +1,4 @@
-import AnnualMaintenancePage from "@/pages/servicepage/AnnualMaintenance";
+import AnnualMaintenancePage from "@/views/servicepage/AnnualMaintenance";
 
 export default function Page() {
   return <AnnualMaintenancePage />;

@@ -41,7 +41,7 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
               <input
                 type="date"
                 required
-                value={formData.pickupDate}
+                value={formData?.pickupDate || ""}
                 onChange={(e) => setFormData((prev: any) => ({ ...prev, pickupDate: e.target.value }))}
                 className="w-full text-sm sm:text-base font-medium text-slate-800 focus:outline-none bg-transparent cursor-pointer"
               />
@@ -60,9 +60,9 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
               <div className="flex items-center gap-1.5 w-full justify-between">
                 <div className="flex items-center gap-1">
                   <select
-                    value={formData.pickupTime.split(":")[0] || "09"}
+                    value={(formData?.pickupTime || "").split(":")[0] || "09"}
                     onChange={(e) => {
-                      const mins = formData.pickupTime.split(":")[1] || "00";
+                      const mins = (formData?.pickupTime || "").split(":")[1] || "00";
                       setFormData((prev: any) => ({ ...prev, pickupTime: `${e.target.value}:${mins}` }));
                     }}
                     className="bg-slate-50 border border-slate-200 rounded-lg pl-2 pr-4 py-1 text-sm font-bold text-slate-800 focus:outline-none cursor-pointer"
@@ -80,9 +80,9 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
                   <span className="text-slate-400 font-bold text-sm">:</span>
 
                   <select
-                    value={formData.pickupTime.split(":")[1] || "00"}
+                    value={(formData?.pickupTime || "").split(":")[1] || "00"}
                     onChange={(e) => {
-                      const hrs = formData.pickupTime.split(":")[0] || "09";
+                      const hrs = (formData?.pickupTime || "").split(":")[0] || "09";
                       setFormData((prev: any) => ({ ...prev, pickupTime: `${hrs}:${e.target.value}` }));
                     }}
                     className="bg-slate-50 border border-slate-200 rounded-lg pl-2 pr-4 py-1 text-sm font-bold text-slate-800 focus:outline-none cursor-pointer"
@@ -101,7 +101,7 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
                     type="button"
                     onClick={() => setFormData((prev: any) => ({ ...prev, pickupAmPm: "AM" }))}
                     className={`px-2 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      formData.pickupAmPm === "AM"
+                      formData?.pickupAmPm === "AM"
                         ? "bg-[#1788A9] text-white shadow-xs"
                         : "text-slate-500 hover:text-slate-800"
                     }`}
@@ -112,7 +112,7 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
                     type="button"
                     onClick={() => setFormData((prev: any) => ({ ...prev, pickupAmPm: "PM" }))}
                     className={`px-2 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      formData.pickupAmPm === "PM"
+                      formData?.pickupAmPm === "PM"
                         ? "bg-[#1788A9] text-white shadow-xs"
                         : "text-slate-500 hover:text-slate-800"
                     }`}
@@ -135,13 +135,13 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
             <input
               type="text"
               required
-              value={formData.pickupAddress}
+              value={formData?.pickupAddress || ""}
               onChange={(e) => {
                 const val = e.target.value;
                 setFormData((prev: any) => ({
                   ...prev,
                   pickupAddress: val,
-                  deliveryAddress: prev.sameAddress ? val : prev.deliveryAddress,
+                  deliveryAddress: prev?.sameAddress ? val : prev?.deliveryAddress,
                 }));
               }}
               placeholder="Enter building, street & area for pickup"
@@ -155,13 +155,13 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
           <input
             type="checkbox"
             id="sameAddress"
-            checked={formData.sameAddress}
+            checked={!!formData?.sameAddress}
             onChange={(e) => {
               const isChecked = e.target.checked;
               setFormData((prev: any) => ({
                 ...prev,
                 sameAddress: isChecked,
-                deliveryAddress: isChecked ? prev.pickupAddress : prev.deliveryAddress,
+                deliveryAddress: isChecked ? prev?.pickupAddress : prev?.deliveryAddress,
               }));
             }}
             className="w-4 h-4 rounded border-slate-300 text-[#1788A9] focus:ring-[#1788A9] cursor-pointer"
@@ -172,7 +172,7 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
         </div>
 
         {/* Box Field 2: Delivery Address (Shown if sameAddress is false) */}
-        {!formData.sameAddress && (
+        {!formData?.sameAddress && (
           <div className="border border-slate-200/80 rounded-2xl p-4 bg-white shadow-xs focus-within:ring-2 focus-within:ring-[#1788A9]/30 transition animate-fadeIn">
             <label className="block text-xs font-semibold text-slate-700 mb-1.5">
               Delivery Address
@@ -181,8 +181,8 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
               <MapPin className="w-5 h-5 text-[#1788A9] flex-shrink-0" />
               <input
                 type="text"
-                required={!formData.sameAddress}
-                value={formData.deliveryAddress}
+                required={!formData?.sameAddress}
+                value={formData?.deliveryAddress || ""}
                 onChange={(e) => setFormData((prev: any) => ({ ...prev, deliveryAddress: e.target.value }))}
                 placeholder="Enter building, street & area for delivery"
                 className="w-full text-sm text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
@@ -196,7 +196,7 @@ export default function Step3ScheduleAddress({ formData, setFormData }: Step3Pro
           <input
             type="checkbox"
             id="privacy"
-            checked={formData.agreePrivacy}
+            checked={!!formData?.agreePrivacy}
             onChange={(e) => setFormData((prev: any) => ({ ...prev, agreePrivacy: e.target.checked }))}
             className="w-4 h-4 rounded border-slate-300 text-[#1788A9] focus:ring-[#1788A9] cursor-pointer"
           />

@@ -1,4 +1,4 @@
-import VendorWarrantyExtensionPage from "@/pages/servicepage/VendorWarrantyExtension";
+import VendorWarrantyExtensionPage from "@/views/servicepage/VendorWarrantyExtension";
 
 export default function Page() {
   return <VendorWarrantyExtensionPage />;

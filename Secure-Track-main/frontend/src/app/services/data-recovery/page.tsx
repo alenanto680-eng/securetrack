@@ -1,4 +1,4 @@
-import DataRecoveryPage from "@/pages/servicepage/DataRecovery";
+import DataRecoveryPage from "@/views/servicepage/DataRecovery";
 
 export default function Page() {
   return <DataRecoveryPage />;

@@ -1,4 +1,4 @@
-import HPPage from "@/pages/salespage/HP";
+import HPPage from "@/views/salespage/HP";
 
 export default function Page() {
   return <HPPage />;

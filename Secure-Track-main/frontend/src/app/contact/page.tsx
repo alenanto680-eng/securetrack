@@ -1,6 +1,6 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
-import ContactSection from "@/pages/ContactSection/ContactPage";
+import ContactSection from "@/views/ContactSection/ContactPage";
 import Footer from "@/components/Footer";
 
 export default function ContactPage() {

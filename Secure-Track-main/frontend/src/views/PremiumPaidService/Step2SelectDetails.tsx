@@ -231,7 +231,7 @@ export default function Step2SelectDetails({ formData, setFormData }: Step2Props
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {locations.map((loc) => {
-            const selected = formData.location === loc.name;
+            const selected = formData?.location === loc.name;
             return (
               <button
                 key={loc.name}
@@ -259,7 +259,7 @@ export default function Step2SelectDetails({ formData, setFormData }: Step2Props
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {devices.map((item) => {
             const IconComp = item.icon;
-            const selected = formData.device === item.name;
+            const selected = formData?.device === item.name;
             return (
               <button
                 key={item.name}
@@ -287,7 +287,7 @@ export default function Step2SelectDetails({ formData, setFormData }: Step2Props
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {services.map((item) => {
             const IconComp = item.icon;
-            const selected = formData.serviceType === item.name;
+            const selected = formData?.serviceType === item.name;
             return (
               <button
                 key={item.name}

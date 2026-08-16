@@ -1,4 +1,4 @@
-import LenovoPage from "@/pages/salespage/Lenovo";
+import LenovoPage from "@/views/salespage/Lenovo";
 
 export default function Page() {
   return <LenovoPage />;

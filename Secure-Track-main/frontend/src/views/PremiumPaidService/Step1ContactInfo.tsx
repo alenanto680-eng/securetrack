@@ -41,7 +41,7 @@ export default function Step1ContactInfo({
           <input
             type="text"
             required
-            value={formData.name}
+            value={formData?.name || ""}
             onChange={handleNameChange}
             placeholder="Enter your full name"
             className="w-full text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
@@ -57,7 +57,7 @@ export default function Step1ContactInfo({
           <input
             type="tel"
             required
-            value={formData.mobile}
+            value={formData?.mobile || ""}
             onChange={handleMobileChange}
             placeholder="Enter mobile number (8+ digits)"
             className="w-full text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
@@ -73,7 +73,7 @@ export default function Step1ContactInfo({
           <input
             type="email"
             required
-            value={formData.email}
+            value={formData?.email || ""}
             onChange={(e) => setFormData((prev: any) => ({ ...prev, email: e.target.value }))}
             placeholder="Enter email address"
             className="w-full text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
