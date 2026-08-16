@@ -12,10 +12,7 @@ interface Step2Props {
   setFormData: React.Dispatch<React.SetStateAction<any>>;
 }
 
-export default function Step2SelectDetails({
-  formData = { location: "", device: "", serviceType: "" },
-  setFormData = () => {},
-}: Step2Props) {
+export default function Step2SelectDetails({ formData, setFormData }: Step2Props) {
   const locations = [
     {
       name: "Kuwait",

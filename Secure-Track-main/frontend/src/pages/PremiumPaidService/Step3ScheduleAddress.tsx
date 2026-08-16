@@ -16,18 +16,7 @@ interface Step3Props {
   setFormData: React.Dispatch<React.SetStateAction<any>>;
 }
 
-export default function Step3ScheduleAddress({
-  formData = {
-    pickupDate: "",
-    pickupTime: "09:00",
-    pickupAmPm: "AM",
-    pickupAddress: "",
-    deliveryAddress: "",
-    sameAddress: true,
-    agreePrivacy: false,
-  },
-  setFormData = () => {},
-}: Step3Props) {
+export default function Step3ScheduleAddress({ formData, setFormData }: Step3Props) {
   return (
     <div className="space-y-6 animate-fadeIn">
       <div className="text-center mb-6">
