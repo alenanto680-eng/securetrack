@@ -15,10 +15,10 @@ interface Step1Props {
 }
 
 export default function Step1ContactInfo({
-  formData,
-  setFormData,
-  handleNameChange,
-  handleMobileChange,
+  formData = { name: "", mobile: "", email: "" },
+  setFormData = () => {},
+  handleNameChange = () => {},
+  handleMobileChange = () => {},
 }: Step1Props) {
   return (
     <div className="space-y-6 animate-fadeIn">
