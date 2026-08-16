@@ -1,0 +1,6 @@
+{
+  "framework": "nextjs",
+  "installCommand": "cd Secure-Track-main/frontend && npm install",
+  "buildCommand": "cd Secure-Track-main/frontend && npm run build",
+  "outputDirectory": "Secure-Track-main/frontend/.next"
+}
